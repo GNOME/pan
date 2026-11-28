@@ -250,8 +250,12 @@ Prefs :: window_size_allocated_cb (GtkWidget      * widget,
   if (!maximized)
   {
     int x(0), y(0);
+    int width(0), height(0);
+
     gtk_window_get_position (GTK_WINDOW(widget), &x, &y);
-    static_cast<Prefs*>(pointer)->set_geometry (key, x, y, alloc->width, alloc->height);
+    gtk_window_get_size (GTK_WINDOW(widget), &width, &height);
+
+    static_cast<Prefs*>(pointer)->set_geometry (key, x, y, width, height);
   }
 }
 
